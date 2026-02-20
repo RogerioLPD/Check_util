@@ -1,0 +1,117 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Permite leitura para usuários autenticados
+    match /{collection}/{userId}/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Permite acesso à coleção Agendamentos
+    match /Agendamentos/{agendamentoId} {
+       allow read, write: if request.auth != null;
+
+      // Permite acesso à subcoleção Checklist dentro de cada Agendamento
+      match /Checklist/{checklistId} {
+        allow read, write: if request.auth != null; // Permite leitura para qualquer usuário autenticado
+        
+      }
+    }
+
+    // Permite acesso à coleção Equipamentos para usuários autenticados
+    match /Equipamentos/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /Empresas/{empresaId}/{Checklist_finalizados}/{document=**} {
+      allow read: if true;                  // qualquer usuário (mesmo sem login) pode ler
+      allow write: if request.auth != null; // só usuários autenticados podem escrever
+    }
+    
+    match /Empresas/{empresaId}/{Locais_finalizados}/{document=**} {
+      allow read: if true;                  // qualquer usuário (mesmo sem login) pode ler
+      allow write: if request.auth != null; // só usuários autenticados podem escrever
+    }
+    
+    match /Empresas/{empresaId}/{Veiculos_finalizados}/{document=**} {
+      allow read: if true;                  // qualquer usuário (mesmo sem login) pode ler
+      allow write: if request.auth != null; // só usuários autenticados podem escrever
+    }
+    
+    match /veiculos_publicos/{document=**} {
+      allow read: if true;                  // qualquer usuário (mesmo sem login) pode ler
+      allow write: if request.auth != null; // só usuários autenticados podem escrever
+    }
+
+    
+    match /locais_publicos/{document=**} {
+      allow read: if true;                  // qualquer usuário (mesmo sem login) pode ler
+      allow write: if request.auth != null; // só usuários autenticados podem escrever
+    }
+
+    
+    match /equipamentos_publicos/{document=**} {
+      allow read: if true;                  // qualquer usuário (mesmo sem login) pode ler
+      allow write: if request.auth != null; // só usuários autenticados podem escrever
+    }
+
+    
+     match /Veiculos/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    
+    match /Locais/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /Checklist_veiculos/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /ChecklistGlobal/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /VeiculosGlobal/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /Ocorrencias/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /Veiculos_inspecao/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /Empresas/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /Jornadas/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Permite escrita e leitura na coleção Veiculos_finalizados para usuários autenticados
+    match /Veiculos_finalizados/{document=**} {
+  allow read: if true; // ⚠️ pública
+  allow write: if request.auth != null; // apenas escrita autenticada
+}
+
+
+
+    // Permite escrita e leitura na coleção Checklist_finalizados para usuários autenticados
+    match /Checklist_finalizados/{document=**} {
+  allow read: if true; // ⚠️ pública
+  allow write: if request.auth != null; // apenas escrita autenticada
+}
+
+    // Permite escrita e leitura na coleção Checklist para usuários autenticados
+    match /Checklist/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
